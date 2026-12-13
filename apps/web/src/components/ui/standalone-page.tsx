@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { FleetWordmark } from "../FleetWordmark";
+import { FleetLockup } from "../FleetLockup";
 
 export function StandalonePage({ children }: { readonly children: ReactNode }) {
   return (
@@ -22,15 +22,15 @@ export function StandalonePageHeader({
 }) {
   return (
     <>
-      <div className="flex items-baseline justify-between gap-3 text-muted-foreground">
-        <span className="flex items-baseline gap-1.5" role="img" aria-label="Fleet Code">
-          <FleetWordmark className="h-3 w-auto shrink-0 text-foreground" aria-hidden />
-          {/* oxlint-disable-next-line t3code/no-untranslated-copy -- product wordmark */}
-          <span className="text-lg font-medium tracking-tight">Code</span>
+      <div className="flex items-center justify-between gap-3 text-muted-foreground">
+        <span role="img" aria-label="Fleet Code" className="inline-flex text-foreground">
+          <FleetLockup className="h-5.5" />
         </span>
         {context ? <span className="text-sm">{context}</span> : null}
       </div>
-      <h1 className="mt-6 text-xl leading-tight font-semibold">{title}</h1>
+      <h1 className="mt-6 font-fleet-display text-[1.75rem] leading-tight font-normal text-foreground">
+        {title}
+      </h1>
       <p className="mt-2 text-sm text-muted-foreground">{description}</p>
     </>
   );

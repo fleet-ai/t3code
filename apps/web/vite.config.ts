@@ -1,4 +1,6 @@
 import * as NodeZlib from "node:zlib";
+// oxlint-disable-next-line effecttsgo/node-builtin-import -- Vite checks optional boot assets in its HTML transform.
+import * as NodeFS from "node:fs";
 
 import { vite as gtCompiler } from "@generaltranslation/compiler";
 import react from "@vitejs/plugin-react";
@@ -382,7 +384,18 @@ function bootstrapTitlePlugin(): Plugin {
         development,
       });
       const title = formatAppDisplayName({ baseName: "Fleet Code", stageLabel });
-      return html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
+      const titled = html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
+      const hasFleetMotion = [".mp4", ".png"].every((extension) =>
+        NodeFS.existsSync(
+          new URL(`./public/assets/fleet-motion-v6_1${extension}`, import.meta.url),
+        ),
+      );
+      return hasFleetMotion
+        ? titled.replace(
+            'poster="/assets/fleet-emblem.svg"',
+            'poster="/assets/fleet-motion-v6_1.png" data-source="/assets/fleet-motion-v6_1.mp4"',
+          )
+        : titled;
     },
   };
 }

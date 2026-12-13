@@ -4,6 +4,8 @@ import ReactDOM from "react-dom/client";
 import "@fontsource-variable/inter";
 import "./index.css";
 
+import.meta.glob("./fleet-brand.private/fonts.css", { eager: true });
+
 import { trackKeyboardLayout } from "./keyboardLayout";
 import { hasCloudPublicConfig, resolveCloudPublicConfig } from "./cloud/publicConfig";
 import { isElectron } from "./env";
@@ -20,7 +22,29 @@ const router = startAppServices();
 const cloudConfig = resolveCloudPublicConfig();
 const { clerkPublishableKey } = cloudConfig;
 
-const app = <AppRoot router={router} />;
+function DismissBootSplash() {
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Dismiss the static boot DOM after React mounts.
+  React.useEffect(() => {
+    const splash = document.getElementById("boot-shell");
+    if (!splash) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      splash.remove();
+      return;
+    }
+    splash.setAttribute("aria-hidden", "true");
+    splash.dataset.dismissing = "";
+    const timer = window.setTimeout(() => splash.remove(), 180);
+    return () => window.clearTimeout(timer);
+  }, []);
+  return null;
+}
+
+const app = (
+  <>
+    <AppRoot router={router} />
+    <DismissBootSplash />
+  </>
+);
 
 // Split by runtime to keep Clerk out of local startup and clerk-js out of browser builds.
 const managedAuthShellModule = hasCloudPublicConfig(cloudConfig)

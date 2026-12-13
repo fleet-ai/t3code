@@ -1,10 +1,12 @@
+import { Maximize2Icon, Minimize2Icon } from "lucide-react";
 import {
+  PanelBottomActiveIcon,
   PanelBottomIcon,
+  PanelRightActiveIcon,
   PanelRightIcon,
-  SquareMenuIcon,
-  Maximize2Icon,
-  Minimize2Icon,
-} from "lucide-react";
+  ThreadDetailsActiveIcon,
+  ThreadDetailsIcon,
+} from "~/fleet-icons";
 import { useGT } from "gt-react";
 import { memo, type ReactNode, useLayoutEffect, useRef } from "react";
 
@@ -73,7 +75,11 @@ export const PanelLayoutControls = memo(function PanelLayoutControls({
       variant="ghost"
       size="sm"
     >
-      <SquareMenuIcon className="size-4" />
+      {threadPanelOpen ? (
+        <ThreadDetailsActiveIcon className="size-4" />
+      ) : (
+        <ThreadDetailsIcon className="size-4" />
+      )}
     </Toggle>
   );
   const threadPanelControl = (
@@ -123,7 +129,11 @@ export const PanelLayoutControls = memo(function PanelLayoutControls({
             size="sm"
             disabled={!terminalAvailable}
           >
-            <PanelBottomIcon className="size-4" />
+            {terminalOpen ? (
+              <PanelBottomActiveIcon className="size-4" />
+            ) : (
+              <PanelBottomIcon className="size-4" />
+            )}
           </Toggle>
         </SharedTooltipTrigger>
       ) : null}
@@ -163,7 +173,11 @@ export const PanelLayoutControls = memo(function PanelLayoutControls({
             size="sm"
             disabled={!rightPanelAvailable}
           >
-            <PanelRightIcon className="size-4" />
+            {rightPanelOpen ? (
+              <PanelRightActiveIcon className="size-4" />
+            ) : (
+              <PanelRightIcon className="size-4" />
+            )}
           </Toggle>
         </SharedTooltipTrigger>
       ) : null}

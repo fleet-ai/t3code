@@ -414,10 +414,11 @@
       }
 
       #boot-shell {
-        position: relative;
+        position: fixed;
+        z-index: 1000;
+        inset: 0;
         overflow: hidden;
         display: flex;
-        min-height: 100%;
         align-items: center;
         justify-content: center;
         background: inherit;
@@ -429,97 +430,35 @@
         color: var(--boot-foreground);
       }
 
-      #boot-shell-card {
-        position: relative;
-        z-index: 1;
-        display: grid;
-        place-items: center;
-        width: min(440px, 88vw);
-        aspect-ratio: 22 / 9;
+      #boot-shell[data-dismissing] {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 180ms ease-out;
       }
 
-      #boot-shell-vines {
-        position: absolute;
-        inset: 0;
+      #boot-shell-card {
+        display: grid;
+        position: relative;
+        place-items: center;
+        isolation: isolate;
+        width: min(182px, 48vw);
+        aspect-ratio: 1;
+        background: inherit;
+      }
+
+      #boot-shell-motion {
+        display: block;
         width: 100%;
         height: 100%;
-        color: #547756;
-        opacity: 0.62;
-        overflow: visible;
+        aspect-ratio: 1;
+        object-fit: contain;
+        filter: brightness(1.025);
+        mix-blend-mode: multiply;
       }
 
-      html.dark #boot-shell-vines {
-        color: #9bbb97;
-      }
-
-      #boot-shell-vines path {
-        stroke-dasharray: 1;
-        animation: fleet-vine-grow 900ms cubic-bezier(0.36, 0.06, 0.22, 1) both;
-      }
-
-      #boot-shell-vines .fleet-vine-leaf {
-        animation-duration: 420ms;
-        animation-delay: 370ms;
-      }
-
-      #boot-shell-lockup {
-        position: relative;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 8px 14px;
-        background: var(--boot-background, inherit);
-        font:
-          400 clamp(1.3rem, 5vw, 1.75rem) / 1 Georgia,
-          serif;
-        animation: fleet-lockup-reveal 450ms ease-out both;
-      }
-
-      #boot-shell-logo {
-        width: clamp(67px, 17vw, 86px);
-        height: auto;
-        display: block;
-      }
-
-      #boot-shell-logo-light {
-        display: none;
-      }
-
-      html.dark #boot-shell-logo {
-        display: none;
-      }
-
-      html.dark #boot-shell-logo-light {
-        display: block;
-        width: clamp(67px, 17vw, 86px);
-        height: auto;
-      }
-
-      @keyframes fleet-vine-grow {
-        from {
-          stroke-dashoffset: 1;
-        }
-        to {
-          stroke-dashoffset: 0;
-        }
-      }
-
-      @keyframes fleet-lockup-reveal {
-        from {
-          opacity: 0.68;
-          transform: translateY(3px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        #boot-shell-vines path,
-        #boot-shell-lockup {
-          animation: none;
-        }
+      html.dark #boot-shell-motion {
+        filter: brightness(1.025) invert(1);
+        mix-blend-mode: screen;
       }
 
       #boot-shell-progress {
@@ -770,43 +709,28 @@
     <title>Fleet Code</title>
   </head>
   <body>
-    <div id="root">
-      <div id="boot-shell">
-        <div id="boot-shell-card" aria-label="Fleet Code splash screen">
-          <svg
-            id="boot-shell-vines"
-            viewBox="0 0 440 180"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.35"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path
-              pathLength="1"
-              d="M160 99C127 100 110 108 85 105C56 102 38 90 17 64M280 99C313 95 334 80 356 77C390 72 408 79 426 101"
-            />
-            <path
-              pathLength="1"
-              d="M157 95C134 88 119 64 96 54C79 46 61 50 47 57M281 104C304 108 320 132 342 142C363 150 380 143 393 134"
-            />
-            <path
-              class="fleet-vine-leaf"
-              pathLength="1"
-              d="M94 105C77 99 65 84 66 72C87 77 98 91 94 105M66 99C56 108 39 109 27 102C39 93 56 91 66 99M115 65C104 66 92 70 83 65C91 58 105 59 115 65M351 78C365 87 374 96 372 110C355 103 348 91 351 78M377 75C385 65 399 60 414 66C401 75 388 78 377 75M340 141C326 141 312 135 308 124C322 125 336 133 340 141"
-            />
-          </svg>
-          <div id="boot-shell-lockup" aria-hidden="true">
-            <img id="boot-shell-logo" src="/fleet-wordmark-dark.svg" alt="" />
-            <img id="boot-shell-logo-light" src="/fleet-wordmark-light.svg" alt="" />
-            <span>Code</span>
-          </div>
-          <p id="boot-shell-progress" role="status" aria-live="polite"></p>
-        </div>
+    <div id="root"></div>
+    <div id="boot-shell">
+      <div id="boot-shell-card" aria-label="Fleet Code splash screen">
+        <video
+          id="boot-shell-motion"
+          poster="/assets/fleet-emblem.svg"
+          muted
+          playsinline
+          preload="none"
+          aria-hidden="true"
+        ></video>
+        <p id="boot-shell-progress" role="status" aria-live="polite"></p>
       </div>
     </div>
     <script>
+      const motion = document.getElementById("boot-shell-motion");
+      if (motion.dataset.source && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        motion.src = motion.dataset.source;
+        motion.muted = true;
+        void motion.play().catch(() => {});
+      }
+
       const migrationLabel = document.getElementById("boot-shell-progress");
       const readMigrationProgress = window.desktopBridge?.getDatabaseMigrationProgress;
       if (readMigrationProgress && migrationLabel) {

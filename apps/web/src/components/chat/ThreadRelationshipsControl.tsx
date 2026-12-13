@@ -1,3 +1,4 @@
+import { PanelRightIcon } from "~/fleet-icons";
 import { useAtomValue } from "@effect/atom-react";
 import { threadKey } from "@t3tools/client-runtime/state/entities";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
@@ -53,7 +54,6 @@ import {
   GitForkIcon,
   MessagesSquareIcon,
   MoreHorizontalIcon,
-  PanelRightIcon,
   PlusIcon,
   SquareIcon,
   UnplugIcon,

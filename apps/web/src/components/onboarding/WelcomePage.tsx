@@ -411,7 +411,7 @@ function WelcomeHeadline({
         ];
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+      <h1 className="font-fleet-display text-3xl font-normal tracking-tight text-foreground">
         {bright} <span className="text-muted-foreground">{muted}</span>
       </h1>
       {action}

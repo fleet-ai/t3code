@@ -1,3 +1,4 @@
+import { PanelRightIcon } from "~/fleet-icons";
 import {
   parsePullRequestAnchor,
   pullRequestLinkCommit,
@@ -36,7 +37,6 @@ import {
   FileDiffIcon,
   GitCommitHorizontalIcon,
   MessageSquareIcon,
-  PanelRightIcon,
   TriangleAlertIcon,
 } from "lucide-react";
 import {

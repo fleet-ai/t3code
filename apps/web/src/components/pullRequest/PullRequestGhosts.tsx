@@ -1,10 +1,10 @@
+import { PanelRightIcon } from "~/fleet-icons";
 import type { PullRequestListEntry, PullRequestSummary, ScopedThreadRef } from "@t3tools/contracts";
 import {
   ArrowLeftIcon,
   ChevronRightIcon,
   EllipsisIcon,
   ExternalLinkIcon,
-  PanelRightIcon,
   TagIcon,
   UserPlusIcon,
   UsersIcon,

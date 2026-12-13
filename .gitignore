@@ -21,6 +21,8 @@ apps/web/.playwright
 apps/web/playwright-report
 apps/web/src/components/__screenshots__
 apps/web/src/fleet-icons.private.tsx
+apps/web/src/fleet-brand.private/
+apps/web/public/assets/fleet-motion-v6_1.*
 .vitest-*
 __screenshots__/
 .tanstack

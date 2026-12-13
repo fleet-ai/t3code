@@ -100,11 +100,16 @@ We have limited review capacity. Small, focused fixes are the most likely to be 
 
 The source code in this repository is licensed under the [MIT License](./LICENSE).
 
-## Fleet interface icons
+## Fleet web branding
 
 The web shell uses Lucide by default. Fleet builds with a Saman license can provide
 `apps/web/src/fleet-icons.private.tsx` with the named icon exports listed in
 [`fleet-icons.ts`](./apps/web/src/fleet-icons.ts). Git ignores that file.
+
+The private web build can also provide `apps/web/src/fleet-brand.private/fleet-code.svg`
+and `fonts.css` with its WOFF2 files. Place the muted motion clip and matching
+first-frame poster in `apps/web/public/assets/` as `fleet-motion-v6_1.mp4` and
+`fleet-motion-v6_1.png`. The public build uses the Fleet emblem and system fonts.
 
 ## Trademarks and forks
 
