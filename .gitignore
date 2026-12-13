@@ -20,6 +20,7 @@ release-mock/
 apps/web/.playwright
 apps/web/playwright-report
 apps/web/src/components/__screenshots__
+apps/web/src/fleet-icons.private.tsx
 .vitest-*
 __screenshots__/
 .tanstack

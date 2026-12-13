@@ -432,17 +432,94 @@
       #boot-shell-card {
         position: relative;
         z-index: 1;
+        display: grid;
+        place-items: center;
+        width: min(440px, 88vw);
+        aspect-ratio: 22 / 9;
+      }
+
+      #boot-shell-vines {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        color: #547756;
+        opacity: 0.62;
+        overflow: visible;
+      }
+
+      html.dark #boot-shell-vines {
+        color: #9bbb97;
+      }
+
+      #boot-shell-vines path {
+        stroke-dasharray: 1;
+        animation: fleet-vine-grow 900ms cubic-bezier(0.36, 0.06, 0.22, 1) both;
+      }
+
+      #boot-shell-vines .fleet-vine-leaf {
+        animation-duration: 420ms;
+        animation-delay: 370ms;
+      }
+
+      #boot-shell-lockup {
+        position: relative;
         display: flex;
         align-items: center;
-        justify-content: center;
-        width: 96px;
-        height: 96px;
+        gap: 10px;
+        padding: 8px 14px;
+        background: var(--boot-background, inherit);
+        font:
+          400 clamp(1.3rem, 5vw, 1.75rem) / 1 Georgia,
+          serif;
+        animation: fleet-lockup-reveal 450ms ease-out both;
       }
 
       #boot-shell-logo {
-        width: 64px;
-        height: 64px;
-        object-fit: contain;
+        width: clamp(67px, 17vw, 86px);
+        height: auto;
+        display: block;
+      }
+
+      #boot-shell-logo-light {
+        display: none;
+      }
+
+      html.dark #boot-shell-logo {
+        display: none;
+      }
+
+      html.dark #boot-shell-logo-light {
+        display: block;
+        width: clamp(67px, 17vw, 86px);
+        height: auto;
+      }
+
+      @keyframes fleet-vine-grow {
+        from {
+          stroke-dashoffset: 1;
+        }
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      @keyframes fleet-lockup-reveal {
+        from {
+          opacity: 0.68;
+          transform: translateY(3px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #boot-shell-vines path,
+        #boot-shell-lockup {
+          animation: none;
+        }
       }
 
       #boot-shell-progress {
@@ -690,13 +767,41 @@
       if (desktopDisplayName) document.title = desktopDisplayName;
     </script>
     <!-- vite.config.ts stamps the web build's channel into this title. -->
-    <title>T3 Code</title>
+    <title>Fleet Code</title>
   </head>
   <body>
     <div id="root">
       <div id="boot-shell">
-        <div id="boot-shell-card" aria-label="T3 Code splash screen">
-          <img id="boot-shell-logo" src="/apple-touch-icon.png" alt="T3 Code" />
+        <div id="boot-shell-card" aria-label="Fleet Code splash screen">
+          <svg
+            id="boot-shell-vines"
+            viewBox="0 0 440 180"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              pathLength="1"
+              d="M160 99C127 100 110 108 85 105C56 102 38 90 17 64M280 99C313 95 334 80 356 77C390 72 408 79 426 101"
+            />
+            <path
+              pathLength="1"
+              d="M157 95C134 88 119 64 96 54C79 46 61 50 47 57M281 104C304 108 320 132 342 142C363 150 380 143 393 134"
+            />
+            <path
+              class="fleet-vine-leaf"
+              pathLength="1"
+              d="M94 105C77 99 65 84 66 72C87 77 98 91 94 105M66 99C56 108 39 109 27 102C39 93 56 91 66 99M115 65C104 66 92 70 83 65C91 58 105 59 115 65M351 78C365 87 374 96 372 110C355 103 348 91 351 78M377 75C385 65 399 60 414 66C401 75 388 78 377 75M340 141C326 141 312 135 308 124C322 125 336 133 340 141"
+            />
+          </svg>
+          <div id="boot-shell-lockup" aria-hidden="true">
+            <img id="boot-shell-logo" src="/fleet-wordmark-dark.svg" alt="" />
+            <img id="boot-shell-logo-light" src="/fleet-wordmark-light.svg" alt="" />
+            <span>Code</span>
+          </div>
           <p id="boot-shell-progress" role="status" aria-live="polite"></p>
         </div>
       </div>
