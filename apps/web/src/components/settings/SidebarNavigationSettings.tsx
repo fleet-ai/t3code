@@ -1,10 +1,14 @@
-import { IssueNavigationIcon, PullRequestNavigationIcon } from "~/fleet-icons";
+import {
+  ChartNoAxesColumnIcon,
+  IssueNavigationIcon,
+  PullRequestNavigationIcon,
+} from "~/fleet-icons";
 import {
   NAVIGATION_ENTRY_LABELS,
   OPTIONAL_NAVIGATION_ENTRIES,
 } from "@t3tools/client-runtime/navigation-entries";
 import { T, useGT, useMessages, Var } from "gt-react";
-import { ChartNoAxesColumnIcon, ChevronDownIcon } from "lucide-react";
+import { ChevronDownIcon } from "lucide-react";
 import { useHiddenNavigationEntries } from "../../hooks/useHiddenNavigationEntries";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
 import { Button } from "../ui/button";
