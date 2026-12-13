@@ -135,6 +135,30 @@ async function pressModT() {
 }
 
 describe("add surface launcher", () => {
+  it("shows the permission reason for a terminal disabled on a project thread", async () => {
+    using _platform = vi.spyOn(navigator, "platform", "get").mockReturnValue("Linux x86_64");
+    const onAddTerminal = vi.fn();
+    const terminalUnavailableLabel =
+      "Pair this client again with permission to run terminal commands.";
+    await using _screen = await render(
+      <RightPanelTabs
+        {...(panel(DIFF_SURFACE).props as RightPanelTabsProps)}
+        open
+        keybindings={DEFAULT_RESOLVED_KEYBINDINGS}
+        terminalAvailable={false}
+        terminalUnavailableLabel={terminalUnavailableLabel}
+        onAddTerminal={onAddTerminal}
+      />,
+    );
+
+    expect(await pressModT()).toBe(true);
+    const terminal = page.getByRole("menuitem", { name: /^Terminal/ });
+    await expect.element(terminal).toHaveAttribute("aria-disabled", "true");
+    await terminal.hover();
+    await expect.element(page.getByText(terminalUnavailableLabel, { exact: true })).toBeVisible();
+    expect(onAddTerminal).not.toHaveBeenCalled();
+  });
+
   it("keeps menu focus and surface shortcuts working when Mod+T is pressed again while the Add menu is open", async () => {
     using _platform = vi.spyOn(navigator, "platform", "get").mockReturnValue("Linux x86_64");
     const onAddFiles = vi.fn();

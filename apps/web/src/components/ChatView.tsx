@@ -3929,8 +3929,14 @@ export default function ChatView(props: ChatViewProps) {
       }}
     />
   ) : null;
+  const terminalAvailable = activeProject !== null && canOperateTerminal;
+  const terminalUnavailableLabel =
+    activeProject !== null && !canOperateTerminal
+      ? gt`Pair this client again with permission to run terminal commands.`
+      : undefined;
   const panelToggleControlProps = {
-    terminalAvailable: activeProject !== null,
+    terminalAvailable,
+    terminalUnavailableLabel,
     terminalOpen: terminalUiState.terminalOpen,
     terminalShortcutLabel: shortcutLabelForCommand(keybindings, "terminal.toggle"),
     threadPanelOpen,
@@ -4763,7 +4769,8 @@ export default function ChatView(props: ChatViewProps) {
           onAddSubagents={isServerThread ? addSubagentsSurfaceStable : undefined}
           onAddSideChat={sideChatsOffered ? openSideChatStable : undefined}
           browserAvailable={canOperatePreview && browserAvailable}
-          terminalAvailable={activeProject !== null && canOperateTerminal}
+          terminalAvailable={terminalAvailable}
+          terminalUnavailableLabel={terminalUnavailableLabel}
           diffAvailable={diffAvailable}
           filesAvailable={activeProject !== null}
           pullRequestAvailable={pullRequestSurfaceAvailable}
